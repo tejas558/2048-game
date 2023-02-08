@@ -30,10 +30,10 @@ function generateTiles(){
     genVar = genVar == true ? false : true;
     let tile = document.getElementById("newTile");
     if(genVar){
-        tile.innerText = "Off";
+        tile.innerText = "Generate '2': " + "Off";
     }
     else{
-        tile.innerText = "On";
+        tile.innerText = "Generate '2': " + "On";
     }
 }
 
