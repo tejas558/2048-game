@@ -79,18 +79,26 @@ function checkKey(e) {
 
     if (e.keyCode == '38') {
         up();
+        up();
+        up();
         generateNew();
     }
     else if (e.keyCode == '40') {
+        down();
+        down();
         down();
         generateNew();
     }
     else if (e.keyCode == '37') {
        left();
+       left();
+       left();
        generateNew();
     }
     else if (e.keyCode == '39') {
        right();
+       right();
+       right()
        generateNew();
     }
 }
