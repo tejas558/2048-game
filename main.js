@@ -24,7 +24,21 @@ function populate2048() {
     initiate();
 }
 
+let genVar = false;
+
+function generateTiles(){
+    genVar = genVar == true ? false : true;
+    let tile = document.getElementById("newTile");
+    if(genVar){
+        tile.innerText = "Off";
+    }
+    else{
+        tile.innerText = "On";
+    }
+}
+
 function generateNew(){
+    if(genVar) return;
     let a = getRandomInt(16);
     while(values[a] != 0){
         a = getRandomInt(16);
