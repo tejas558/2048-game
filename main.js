@@ -60,13 +60,17 @@ function initiate() {
 }
 
 function updateBoard(){
+    var test = false;
     for(let i = 0; i < 16; i++){
         if(values[i] === 0){
+            if(squares[i].innerText !== "") test = true;
             squares[i].innerText = "";
             continue;
         }
+        if(squares[i].innerText !== values[i].toString()) test = true;
         squares[i].innerText = values[i].toString();
     }
+    return test;
 }
 
 populate2048();
@@ -81,25 +85,25 @@ function checkKey(e) {
         up();
         up();
         up();
-        generateNew();
+        if(updateBoard()) generateNew();
     }
     else if (e.keyCode == '40') {
         down();
         down();
         down();
-        generateNew();
+        if(updateBoard()) generateNew();
     }
     else if (e.keyCode == '37') {
        left();
        left();
        left();
-       generateNew();
+       if(updateBoard()) generateNew();
     }
     else if (e.keyCode == '39') {
        right();
        right();
        right()
-       generateNew();
+       if(updateBoard()) generateNew();
     }
 }
 
@@ -119,7 +123,6 @@ function right(){
             prev = values[conversion]
         }
     }
-    updateBoard();
 }
 
 function down(){
@@ -138,7 +141,6 @@ function down(){
             prev = values[conversion];
         }
     }
-    updateBoard();
 }
 
 function left(){
@@ -157,7 +159,6 @@ function left(){
             prev = values[conversion]
         }
     }
-    updateBoard();
 }
 
 function up(){
@@ -176,5 +177,4 @@ function up(){
             prev = values[conversion];
         }
     }
-    updateBoard();
 }
